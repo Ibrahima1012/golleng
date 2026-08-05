@@ -1,0 +1,56 @@
+.page-connexion {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, #16234A 0%, #22315E 100%);
+  padding: 20px;
+}
+
+.carte-connexion { width: 100%; max-width: 440px; padding: 38px 32px 32px; }
+
+.logo-section {
+  text-align: center; margin-bottom: 22px;
+
+  .pastille-logo {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 52px; height: 52px; border-radius: 14px;
+    background: var(--indigo-encre); color: white;
+    font-family: var(--police-titre); font-weight: 700; font-size: 24px;
+    margin-bottom: 12px;
+  }
+
+  h1 { font-size: 23px; color: var(--indigo-encre); margin: 0 0 6px; }
+  p { color: var(--texte-secondaire); font-size: 14px; margin: 0; }
+}
+
+.champ {
+  margin-bottom: 14px;
+  label { display: block; font-size: 13px; font-weight: 600; color: var(--texte-secondaire); margin-bottom: 6px; }
+  input, select {
+    width: 100%; padding: 13px; font-size: 14px; border: 1px solid var(--bordure);
+    border-radius: var(--rayon-petit); box-sizing: border-box;
+    &:focus { outline: none; border-color: var(--or-marche); }
+  }
+}
+
+.ligne-champs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.message-erreur {
+  background: var(--piment-doux); color: var(--piment); padding: 11px;
+  border-radius: var(--rayon-petit); margin-bottom: 14px; font-size: 13px; text-align: center;
+}
+
+.bouton-connexion {
+  width: 100%; padding: 15px; font-size: 15px; font-weight: 700;
+  color: white; background: var(--indigo-encre); border: none; border-radius: var(--rayon-petit); cursor: pointer;
+  font-family: var(--police-titre);
+  &:hover:not(:disabled) { background: #1E2E5A; }
+  &:disabled { background: var(--texte-secondaire); cursor: not-allowed; }
+}
+
+.lien-bas {
+  text-align: center; margin-top: 14px; font-size: 13px; color: var(--texte-secondaire);
+  a { color: var(--indigo-encre); font-weight: 600; text-decoration: none; &:hover { text-decoration: underline; } }
+}
+
+.message-attente {
+  text-align: center; color: var(--texte-secondaire); font-size: 14px; line-height: 1.6; margin-bottom: 20px;
+}

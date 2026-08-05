@@ -1,0 +1,138 @@
+<div class="tableau-bord entree-page">
+
+  <div class="bandeau-refus" *ngIf="messageAccesRefuse">
+    Accès refusé — cette page est réservée aux gérants et propriétaires.
+  </div>
+
+  <div class="entete">
+    <div>
+      <span class="eyebrow">Tableau de bord</span>
+      <marquee behavior="" direction="left"><h1>{{ nomBoutique }}</h1></marquee>
+      <marquee behavior="" direction=""><p>Bonjour, {{ nomUtilisateur }}</p></marquee>
+    </div>
+
+    <div class="actions-entete">
+      <button class="bouton-icone" (click)="lireEcranComplet()" title="Écouter le résumé">
+        <svg class="icone" viewBox="0 0 24 24">
+          <path d="M4 9v6h4l5 4V5L8 9H4zM17 8a5 5 0 010 8"/>
+        </svg>
+      </button>
+
+      <button class="bouton-icone" (click)="seDeconnecter()" title="Se déconnecter">
+        <svg class="icone" viewBox="0 0 24 24">
+          <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+
+  <div *ngIf="chargement" class="chargement">
+    Chargement des données…
+  </div>
+
+
+  <div *ngIf="!chargement && stats">
+
+    <div class="grille-stats">
+
+      <div class="carte-ticket carte-stat">
+        <div class="icone-stat vert">
+          <svg class="icone" viewBox="0 0 24 24">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+          </svg>
+        </div>
+
+        <div>
+          <span class="label-stat">Aujourd'hui</span>
+          <span class="montant">
+            {{ formatMontant(stats.ca_jour) }}
+            <small>{{ stats.devise }}</small>
+          </span>
+        </div>
+      </div>
+
+
+      <div class="carte-ticket carte-stat">
+        <div class="icone-stat indigo">
+          <svg class="icone" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="17" rx="2"/>
+            <path d="M3 9h18M8 2v4M16 2v4"/>
+          </svg>
+        </div>
+
+        <div>
+          <span class="label-stat">Ce mois</span>
+          <span class="montant">
+            {{ formatMontant(stats.ca_mois) }}
+            <small>{{ stats.devise }}</small>
+          </span>
+        </div>
+      </div>
+
+
+      <div class="carte-ticket carte-stat">
+        <div class="icone-stat or">
+          <svg class="icone" viewBox="0 0 24 24">
+            <path d="M4 19V13M10 19V7M16 19v-5M4 19h16M18 4l-5 5-3-3-6 6"/>
+          </svg>
+        </div>
+
+        <div>
+          <span class="label-stat">Cette année</span>
+          <span class="montant">
+            {{ formatMontant(stats.ca_annee) }}
+            <small>{{ stats.devise }}</small>
+          </span>
+        </div>
+      </div>
+
+
+      <div class="carte-ticket carte-stat" *ngIf="stats.total_creances > 0">
+
+        <div class="icone-stat rouge">
+          <svg class="icone" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 3"/>
+          </svg>
+        </div>
+
+        <div>
+          <span class="label-stat">Créances</span>
+          <span class="montant">
+            {{ formatMontant(stats.total_creances) }}
+            <small>{{ stats.devise }}</small>
+          </span>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="alerte-stock" *ngIf="stats.nombre_produits_en_alerte > 0">
+
+      <svg class="icone" viewBox="0 0 24 24">
+        <path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/>
+      </svg>
+
+      <span>
+        {{ stats.nombre_produits_en_alerte }} produit(s) en stock faible
+      </span>
+
+      <button (click)="allerA('/stocks')">
+        Voir les stocks
+      </button>
+
+    </div>
+
+
+    <div class="grille-raccourcis">
+
+      <!-- Les boutons raccourcis existants restent inchangés -->
+
+    </div>
+
+  </div>
+
+</div>

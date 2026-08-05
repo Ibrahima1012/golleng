@@ -1,0 +1,71 @@
+.page-equipe { padding: 28px 24px 60px; max-width: 1150px; margin: 0 auto; }
+
+.entete-page {
+  margin-bottom: 20px;
+  .eyebrow { font-family: var(--police-chiffres); font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--texte-secondaire); }
+  h1 { font-size: 26px; margin-top: 4px; }
+}
+
+.onglets {
+  display: flex; gap: 8px; margin-bottom: 18px;
+  button {
+    padding: 10px 18px; background: var(--surface); border: 1px solid var(--bordure);
+    border-radius: 30px; cursor: pointer; font-weight: 600; color: var(--texte-secondaire); font-size: 13px;
+    &.actif { background: var(--indigo-encre); color: white; border-color: var(--indigo-encre); }
+  }
+}
+
+.barre-action { margin-bottom: 16px; }
+
+.bouton-ajouter {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--indigo-encre); color: white; border: none;
+  padding: 12px 20px; border-radius: var(--rayon-petit); font-size: 14px; font-weight: 700; cursor: pointer;
+  .icone { width: 18px; height: 18px; }
+  &:hover { background: #1E2E5A; }
+}
+
+.chargement, .vide { text-align: center; padding: 40px; color: var(--texte-secondaire); }
+
+.tableau-utilisateurs, .tableau-activites { padding: 6px 20px; }
+
+.ligne-tableau {
+  display: grid; grid-template-columns: 1.2fr 1.5fr 1fr 0.8fr auto; align-items: center; gap: 12px;
+  padding: 13px 0; border-bottom: 1px solid var(--bordure); font-size: 13px;
+
+  &.entete-tableau { font-size: 11px; text-transform: uppercase; color: var(--texte-secondaire); font-weight: 700; }
+  .nom-u { font-weight: 600; }
+  select { padding: 8px; border-radius: 8px; border: 1px solid var(--bordure); font-size: 12px; }
+}
+
+.btn-basculer {
+  padding: 7px 12px; background: var(--fond-app); border: 1px solid var(--bordure); border-radius: var(--rayon-petit);
+  cursor: pointer; font-weight: 600; font-size: 12px;
+  &:hover { border-color: var(--or-marche); }
+}
+
+.ligne-activite {
+  display: grid; grid-template-columns: 1.3fr 2fr 1fr 1fr; align-items: center; gap: 12px;
+  padding: 13px 0; border-bottom: 1px solid var(--bordure); font-size: 13px;
+
+  &.entete-tableau { font-size: 11px; text-transform: uppercase; color: var(--texte-secondaire); font-weight: 700; }
+  .date-mvt { color: var(--texte-secondaire); font-size: 12px; }
+}
+
+.modal-fond { position: fixed; inset: 0; background: rgba(22,35,74,0.4); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+.modal-contenu {
+  background: var(--surface); padding: 26px; border-radius: var(--rayon); max-width: 400px; width: 100%;
+  h3 { margin-top: 0; font-size: 17px; }
+}
+.champ {
+  margin-bottom: 14px;
+  label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--texte-secondaire); }
+  input, select { width: 100%; padding: 12px; border: 1px solid var(--bordure); border-radius: var(--rayon-petit); box-sizing: border-box; }
+}
+.message-erreur { background: var(--piment-doux); color: var(--piment); padding: 11px; border-radius: var(--rayon-petit); margin-bottom: 14px; font-size: 13px; }
+.modal-actions {
+  display: flex; gap: 10px; margin-top: 12px;
+  button { flex: 1; padding: 12px; border: none; border-radius: var(--rayon-petit); font-weight: 700; cursor: pointer; font-size: 14px; }
+  .btn-annuler { background: var(--fond-app); }
+  .btn-confirmer { background: var(--vert-baobab); color: white; }
+}

@@ -1,0 +1,412 @@
+<div class="page-achats">
+  <div class="entete-page">
+    <span class="eyebrow">Approvisionnement</span>
+    <h1>🛒 Achats & Fournisseurs</h1>
+  </div>
+
+  <div class="onglets">
+    <button [class.actif]="onglet === 'liste'" (click)="changerOnglet('liste')">
+      Historique des achats
+    </button>
+
+    <button [class.actif]="onglet === 'nouveau'" (click)="changerOnglet('nouveau')">
+      + Nouvel achat
+    </button>
+  </div>
+
+  <!-- =========================
+       Liste des achats
+       ========================= -->
+
+  <div *ngIf="onglet === 'liste'">
+
+    <div *ngIf="chargement" class="chargement">
+      Chargement...
+    </div>
+
+    <div class="carte-ticket tableau-achats" *ngIf="!chargement">
+
+      <!-- Entête -->
+      <div class="ligne-tableau entete-tableau">
+        <span>N° Achat</span>
+        <span>Fournisseur</span>
+        <span>Montant</span>
+        <span>Statut</span>
+        <span>Date</span>
+        <span></span>
+      </div>
+
+      <!-- Lignes -->
+      <div class="ligne-tableau" *ngFor="let a of achats">
+
+        <span>{{ a.numero_achat }}</span>
+
+        <span>{{ a.fournisseur_nom || '—' }}</span>
+
+        <span class="montant">
+          {{ a.montant_total }} F
+        </span>
+
+        <span>
+          <span
+            class="tampon"
+            [class.tampon-vert]="a.statut_paiement === 'PAYE'"
+            [class.tampon-rouge]="a.statut_paiement === 'IMPAYE'"
+            [class.tampon-or]="a.statut_paiement === 'PARTIEL'">
+            {{ a.statut_paiement }}
+          </span>
+        </span>
+
+        <span class="date-mvt">
+          {{ a.date_achat | date:'dd/MM/yyyy' }}
+        </span>
+
+        <div class="actions-ligne">
+
+          <button
+            class="btn-voir-facture"
+            (click)="voirFacture(a)">
+            Voir
+          </button>
+
+          <button
+            class="btn-payer"
+            *ngIf="a.statut_paiement !== 'PAYE'"
+            (click)="ouvrirPaiement(a)">
+            Payer
+          </button>
+
+        </div>
+
+      </div>
+
+      <div *ngIf="achats.length === 0" class="vide">
+        Aucun achat enregistré. Créez votre premier achat.
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- =========================
+       Nouvel achat
+       ========================= -->
+
+  <div *ngIf="onglet === 'nouveau'" class="grille-nouvel-achat">
+
+    <div class="carte-ticket">
+
+      <div class="champ champ-avec-ajout">
+        <label>Fournisseur</label>
+
+        <div class="ligne-selection">
+
+          <select [(ngModel)]="fournisseurSelectionne">
+            <option [ngValue]="null">-- Aucun --</option>
+
+            <option
+              *ngFor="let f of fournisseurs"
+              [ngValue]="f.id">
+              {{ f.nom }}
+            </option>
+          </select>
+
+          <button
+            type="button"
+            class="btn-plus"
+            (click)="afficherNouveauFournisseur = !afficherNouveauFournisseur">
+            +
+          </button>
+
+        </div>
+
+        <div
+          class="ajout-rapide"
+          *ngIf="afficherNouveauFournisseur">
+
+          <input
+            type="text"
+            [(ngModel)]="nouveauFournisseurNom"
+            placeholder="Nom du fournisseur" />
+
+          <input
+            type="text"
+            [(ngModel)]="nouveauFournisseurTel"
+            placeholder="Téléphone" />
+
+          <button
+            type="button"
+            (click)="creerNouveauFournisseur()">
+            Ajouter
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="champ">
+        <label>Rechercher un produit</label>
+
+        <input
+          type="text"
+          [(ngModel)]="texteRecherche"
+          (input)="rechercherProduits()"
+          placeholder="🔍 Nom du produit..." />
+      </div>
+
+      <div
+        class="resultats-recherche"
+        *ngIf="produitsTrouves.length > 0">
+
+        <div
+          class="resultat-produit"
+          *ngFor="let p of produitsTrouves"
+          (click)="ajouterAuPanier(p)">
+
+          <div class="infos">
+            <strong>{{ p.nom }}</strong>
+          </div>
+
+          <span class="btn-plus-rond">+</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="carte-ticket panier-achat">
+
+      <h3>Produits à réceptionner</h3>
+
+      <div
+        class="vide"
+        *ngIf="panierAchat.length === 0">
+        Aucun produit ajouté.
+      </div>
+
+      <div
+        class="ligne-panier-achat"
+        *ngFor="let l of panierAchat; let i = index">
+
+        <span class="nom">
+          {{ l.produit_nom }}
+        </span>
+
+        <input
+          type="number"
+          [(ngModel)]="l.quantite"
+          min="1"
+          class="input-qte" />
+
+        <input
+          type="number"
+          [(ngModel)]="l.prix_unitaire"
+          class="input-prix" />
+
+        <button (click)="retirerLigne(i)">
+          ✕
+        </button>
+
+      </div>
+
+      <hr *ngIf="panierAchat.length > 0" />
+
+      <div
+        class="total-panier"
+        *ngIf="panierAchat.length > 0">
+
+        <span>TOTAL</span>
+
+        <span class="montant-total">
+          {{ totalAchat }} FCFA
+        </span>
+
+      </div>
+
+      <div
+        class="champ"
+        *ngIf="panierAchat.length > 0">
+
+        <label>Montant payé au fournisseur</label>
+
+        <input
+          type="number"
+          [(ngModel)]="montantPaye"
+          placeholder="0" />
+
+      </div>
+
+      <button
+        class="btn-valider-vente"
+        *ngIf="panierAchat.length > 0"
+        (click)="validerAchat()">
+        ✓ ENREGISTRER L'ACHAT
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- =========================
+       MODALE FACTURE
+       ========================= -->
+
+  <div class="modal-fond" *ngIf="achatAImprimer">
+
+    <div class="modal-contenu modal-facture">
+
+      <div
+        class="carte-ticket facture"
+        id="facture-impression">
+
+        <h3>{{ boutique?.nom || 'Ma Boutique' }}</h3>
+
+        <p
+          class="slogan"
+          *ngIf="boutique?.slogan">
+          {{ boutique.slogan }}
+        </p>
+
+        <p
+          class="centre"
+          *ngIf="boutique?.telephone">
+          Tél : {{ boutique.telephone }}
+        </p>
+
+        <p
+          class="centre"
+          *ngIf="boutique?.adresse">
+          {{ boutique.adresse }}
+          <span *ngIf="boutique?.ville">
+            , {{ boutique.ville }}
+          </span>
+        </p>
+
+        <hr />
+
+        <p class="centre">
+          Facture d'achat N°
+          {{ achatAImprimer.numero_achat }}
+        </p>
+
+        <p
+          class="centre"
+          *ngIf="achatAImprimer.fournisseur_nom">
+          Fournisseur :
+          {{ achatAImprimer.fournisseur_nom }}
+        </p>
+
+        <hr />
+
+        <div
+          class="ligne"
+          *ngFor="let l of achatAImprimer.lignes">
+
+          <span>
+            {{ l.produit_nom }} x{{ l.quantite }}
+          </span>
+
+          <span>
+            {{ l.sous_total }} F
+          </span>
+
+        </div>
+
+        <hr />
+
+        <div class="ligne">
+          <strong>TOTAL</strong>
+          <strong>{{ achatAImprimer.montant_total }} F</strong>
+        </div>
+
+        <div class="ligne">
+          <span>Payé</span>
+          <span>{{ achatAImprimer.montant_paye }} F</span>
+        </div>
+
+        <div
+          class="ligne"
+          *ngIf="achatAImprimer.montant_restant > 0">
+
+          <span>Restant</span>
+          <span>{{ achatAImprimer.montant_restant }} F</span>
+
+        </div>
+
+        <p
+          class="centre"
+          style="margin-top:16px;">
+
+          {{ boutique?.message_remerciement || 'Merci de votre confiance' }}
+
+        </p>
+
+      </div>
+
+      <div class="actions-facture">
+
+        <button
+          class="btn-annuler"
+          (click)="fermerFacture()">
+          Fermer
+        </button>
+
+        <button
+          class="btn-imprimer-facture"
+          (click)="imprimerFacture()">
+          Imprimer
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- =========================
+       MODALE COMPLEMENT DE PAIEMENT
+       ========================= -->
+
+  <div class="modal-fond" *ngIf="achatAPayer">
+
+    <div class="modal-contenu">
+
+      <h3>Compléter le paiement</h3>
+
+      <p>
+        Achat {{ achatAPayer.numero_achat }}
+        — Solde restant :
+        <strong>{{ achatAPayer.montant_restant }} F</strong>
+      </p>
+
+      <div class="champ">
+        <label>Montant versé maintenant</label>
+
+        <input
+          type="number"
+          [(ngModel)]="montantComplement"
+          [max]="achatAPayer.montant_restant" />
+      </div>
+
+      <div class="modal-actions">
+
+        <button
+          class="btn-annuler"
+          (click)="fermerPaiement()">
+          Annuler
+        </button>
+
+        <button
+          class="btn-confirmer"
+          (click)="confirmerPaiement()">
+          Enregistrer le paiement
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

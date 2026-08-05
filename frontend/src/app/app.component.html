@@ -1,0 +1,17 @@
+<ng-container *ngIf="themeService.config$ | async as apparence">
+  <div class="fond-personnalise"
+       [ngStyle]="{
+         'background-color': apparence.type === 'couleur' ? apparence.couleur : '#F7F5F0',
+         'background-image': (apparence.type === 'image' && apparence.image) ? 'url(' + apparence.image + ')' : 'none',
+         'filter': apparence.type === 'image' ? 'blur(' + apparence.flou + 'px)' : 'none'
+       }">
+  </div>
+  <div class="voile-assombrissement"
+       [style.opacity]="apparence.type !== 'defaut' ? apparence.assombrissement / 100 : 0">
+  </div>
+</ng-container>
+
+<app-sidebar *ngIf="afficherSidebar"></app-sidebar>
+<main [class.avec-sidebar]="afficherSidebar">
+  <router-outlet></router-outlet>
+</main>

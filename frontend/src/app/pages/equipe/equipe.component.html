@@ -1,0 +1,102 @@
+<div class="page-equipe entree-page">
+  <div class="entete-page">
+    <span class="eyebrow">Gestion</span>
+    <h1>Mon équipe</h1>
+  </div>
+
+  <div class="onglets">
+    <button [class.actif]="onglet === 'utilisateurs'" (click)="changerOnglet('utilisateurs')">Utilisateurs</button>
+    <button [class.actif]="onglet === 'activite'" (click)="changerOnglet('activite')">Journal d'activité</button>
+  </div>
+
+  <!-- Utilisateurs -->
+  <div *ngIf="onglet === 'utilisateurs'">
+    <div class="barre-action">
+      <button class="bouton-ajouter" (click)="ouvrirFormulaire()">
+        <svg class="icone" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        Ajouter un utilisateur
+      </button>
+    </div>
+
+    <div *ngIf="chargement" class="chargement">Chargement…</div>
+
+    <div class="carte-ticket tableau-utilisateurs" *ngIf="!chargement">
+      <div class="ligne-tableau entete-tableau">
+        <span>Utilisateur</span><span>Email</span><span>Rôle</span><span>Statut</span><span></span>
+      </div>
+      <div class="ligne-tableau" *ngFor="let u of utilisateurs">
+        <span class="nom-u">{{ u.username }}</span>
+        <span>{{ u.email || '—' }}</span>
+        <span>
+          <select [ngModel]="u.role" (ngModelChange)="changerRole(u, $event)">
+            <option *ngFor="let r of roles" [value]="r.valeur">{{ r.label }}</option>
+          </select>
+        </span>
+        <span>
+          <span class="tampon" [class.tampon-vert]="u.actif" [class.tampon-rouge]="!u.actif">
+            {{ u.actif ? 'Actif' : 'Inactif' }}
+          </span>
+        </span>
+        <button class="btn-basculer" (click)="basculerActif(u)">
+          {{ u.actif ? 'Désactiver' : 'Activer' }}
+        </button>
+      </div>
+      <div *ngIf="utilisateurs.length === 0" class="vide">Aucun utilisateur pour le moment.</div>
+    </div>
+  </div>
+
+  <!-- Journal d'activité -->
+  <div *ngIf="onglet === 'activite'">
+    <div *ngIf="chargementActivite" class="chargement">Chargement…</div>
+
+    <div class="carte-ticket tableau-activites" *ngIf="!chargementActivite">
+      <div class="ligne-activite entete-tableau">
+        <span>Action</span><span>Détail</span><span>Utilisateur</span><span>Date</span>
+      </div>
+      <div class="ligne-activite" *ngFor="let a of activites">
+        <span class="tampon tampon-indigo">{{ traductionAction(a.type_action) }}</span>
+        <span>{{ a.description }}</span>
+        <span>{{ a.utilisateur_nom }}</span>
+        <span class="date-mvt">{{ a.date_action | date:'dd/MM/yyyy HH:mm' }}</span>
+      </div>
+      <div *ngIf="activites.length === 0" class="vide">Aucune activité enregistrée.</div>
+    </div>
+  </div>
+
+  <!-- Formulaire nouvel utilisateur -->
+  <div class="modal-fond" *ngIf="afficherFormulaire">
+    <div class="modal-contenu">
+      <h3>Nouvel utilisateur</h3>
+
+      <div class="champ">
+        <label>Nom d'utilisateur</label>
+        <input type="text" [(ngModel)]="nouvelUtilisateur.username" />
+      </div>
+      <div class="champ">
+        <label>Email</label>
+        <input type="email" [(ngModel)]="nouvelUtilisateur.email" />
+      </div>
+      <div class="champ">
+        <label>Téléphone</label>
+        <input type="text" [(ngModel)]="nouvelUtilisateur.telephone" />
+      </div>
+      <div class="champ">
+        <label>Mot de passe</label>
+        <input type="password" [(ngModel)]="nouvelUtilisateur.password" />
+      </div>
+      <div class="champ">
+        <label>Rôle</label>
+        <select [(ngModel)]="nouvelUtilisateur.role">
+          <option *ngFor="let r of roles" [value]="r.valeur">{{ r.label }}</option>
+        </select>
+      </div>
+
+      <div class="message-erreur" *ngIf="messageErreur">{{ messageErreur }}</div>
+
+      <div class="modal-actions">
+        <button class="btn-annuler" (click)="fermerFormulaire()">Annuler</button>
+        <button class="btn-confirmer" (click)="creerUtilisateur()">Créer</button>
+      </div>
+    </div>
+  </div>
+</div>

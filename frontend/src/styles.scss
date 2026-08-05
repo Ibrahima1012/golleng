@@ -1,0 +1,213 @@
+/* ===== GOLLENG — Système de design v2 ===== */
+:root {
+  // Couleurs — fond clair et aéré
+  --fond-app: #F7F5F0;
+  --surface: #FFFFFF;
+  --indigo-encre: #16234A;
+  --indigo-doux: #EEF1F8;
+  --or-marche: #D9A441;
+  --or-doux: #FBF3E1;
+  --vert-baobab: #1F8A5F;
+  --vert-doux: #E7F5EE;
+  --piment: #C8432E;
+  --piment-doux: #FCEAE6;
+
+  // Couleurs actions
+  --corail-action: #FF6A45;
+  --corail-action-hover: #E8542F;
+  --corail-doux: #FFE8E0;
+
+  --texte-principal: #16234A;
+  --texte-secondaire: #6B7480;
+  --bordure: #E7E2D6;
+
+  --police-titre: 'Space Grotesk', sans-serif;
+  --police-texte: 'Inter', sans-serif;
+  --police-chiffres: 'JetBrains Mono', monospace;
+
+  --rayon: 16px;
+  --rayon-petit: 10px;
+  --ombre-carte: 0 2px 14px rgba(22, 35, 74, 0.06);
+  --ombre-flottante: 0 12px 32px rgba(22, 35, 74, 0.16);
+  --transition-douce: 0.18s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  font-family: var(--police-texte);
+  color: var(--texte-principal);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--police-titre);
+  color: var(--texte-principal);
+  margin: 0;
+}
+
+button,
+a,
+input,
+select {
+  font-family: inherit;
+}
+
+button {
+  transition:
+    background var(--transition-douce),
+    transform var(--transition-douce),
+    border-color var(--transition-douce);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--or-marche);
+  outline-offset: 2px;
+}
+
+/* Badge de statut */
+.tampon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-family: var(--police-titre);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+
+  &.tampon-vert {
+    color: var(--vert-baobab);
+    background: var(--vert-doux);
+  }
+
+  &.tampon-or {
+    color: #A8781F;
+    background: var(--or-doux);
+  }
+
+  &.tampon-rouge {
+    color: var(--piment);
+    background: var(--piment-doux);
+  }
+
+  &.tampon-indigo {
+    color: var(--indigo-encre);
+    background: var(--indigo-doux);
+  }
+}
+
+/* Carte "ticket" */
+.carte-ticket {
+  background: var(--surface);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre-carte);
+  border: 1px solid var(--bordure);
+}
+
+/* Icônes de navigation/action — trait fin cohérent */
+.icone {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* Fondu d'entrée de page, discret */
+.entree-page {
+  animation: apparition 0.25s ease;
+}
+
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animation ajout panier */
+@keyframes rebond-panier {
+  0% {
+    transform: scale(1);
+  }
+
+  35% {
+    transform: scale(1.18);
+  }
+
+  60% {
+    transform: scale(0.94);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.anime-ajout {
+  animation: rebond-panier 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* ===== Passe finale d'accessibilité et de cohérence ===== */
+
+/* Zones cliquables larges partout (norme tactile : 48px minimum) */
+button, .lien-menu, input[type="submit"] {
+  min-height: 44px;
+}
+
+/* Une seule couleur d'action dominante dans toute l'app */
+.action-principale {
+  background: var(--corail-action) !important;
+  color: white !important;
+  &:hover:not(:disabled) { background: var(--corail-action-hover) !important; }
+}
+
+/* Lisibilité renforcée du texte courant */
+body { font-size: 15px; line-height: 1.5; }
+
+/* Titres toujours bien hiérarchisés */
+h1 { line-height: 1.2; }
+
+/* Transition douce entre les pages */
+router-outlet + * ,
+router-outlet ~ .entree-page {
+  animation: apparition 0.28s ease;
+}
+
+/* Zone de clic généreuse sur les cartes cliquables */
+.carte-produit, .carte-client, .raccourci, .resultat-produit {
+  cursor: pointer;
+}
+
+/* Focus clavier bien visible partout (accessibilité) */
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--or-marche);
+  outline-offset: 2px;
+}
+}

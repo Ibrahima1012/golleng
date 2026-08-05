@@ -1,0 +1,174 @@
+<div class="page-parametres entree-page">
+  <div class="entete-page">
+    <span class="eyebrow">Configuration</span>
+    <h1>Paramètres</h1>
+  </div>
+
+  <div *ngIf="chargement" class="chargement">Chargement…</div>
+
+  <div class="contenu-parametres" *ngIf="!chargement && boutique">
+
+    <!-- SECTION 1 : Identité de l'entreprise -->
+    <div class="carte-ticket section">
+      <h2>Identité de l'entreprise</h2>
+      <p class="description-section">Ces informations apparaissent sur vos documents et dans l'application.</p>
+
+      <div class="ligne-identite">
+        <label class="zone-logo" for="input-logo">
+          <img *ngIf="previsualisationLogo" [src]="previsualisationLogo" alt="Logo" />
+          <span *ngIf="!previsualisationLogo" class="placeholder">Logo</span>
+        </label>
+        <input id="input-logo" type="file" accept="image/*" (change)="onLogoSelectionne($event)" hidden />
+
+        <div class="champs-identite">
+          <div class="champ">
+            <label>Nom de la boutique</label>
+            <input type="text" [(ngModel)]="boutique.nom" placeholder="Ex : Chez Fatou" />
+          </div>
+          <div class="champ">
+            <label>Type de commerce</label>
+            <select [(ngModel)]="boutique.type_commerce">
+              <option *ngFor="let t of typesCommerce" [value]="t.valeur">{{ t.label }}</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="champ">
+        <label>Slogan</label>
+        <input type="text" [(ngModel)]="boutique.slogan" placeholder="Ex : Votre épicerie de confiance depuis 2020" />
+      </div>
+    </div>
+
+    <!-- SECTION 2 : Contact -->
+    <div class="carte-ticket section">
+      <h2>Coordonnées</h2>
+
+      <div class="ligne-champs">
+        <div class="champ"><label>Téléphone</label><input type="text" [(ngModel)]="boutique.telephone" placeholder="7X XXX XX XX" /></div>
+        <div class="champ"><label>Email</label><input type="email" [(ngModel)]="boutique.email" /></div>
+      </div>
+
+      <div class="ligne-champs">
+        <div class="champ"><label>Ville</label><input type="text" [(ngModel)]="boutique.ville" /></div>
+        <div class="champ"><label>Adresse</label><input type="text" [(ngModel)]="boutique.adresse" /></div>
+      </div>
+
+      <div class="ligne-champs">
+        <div class="champ"><label>Site web</label><input type="text" [(ngModel)]="boutique.site_web" placeholder="www.maboutique.sn" /></div>
+        <div class="champ"><label>Numéro fiscal / NINEA / RCCM</label><input type="text" [(ngModel)]="boutique.numero_fiscal" /></div>
+      </div>
+    </div>
+
+    <!-- SECTION 3 : Contenu des factures et reçus -->
+    <div class="carte-ticket section">
+      <h2>Contenu des factures et reçus</h2>
+      <p class="description-section">Cochez les informations à faire apparaître sur vos documents imprimés.</p>
+
+      <div class="liste-cases">
+        <label class="case-a-cocher"><input type="checkbox" [(ngModel)]="boutique.afficher_logo" /><span>Logo</span></label>
+        <label class="case-a-cocher"><input type="checkbox" [(ngModel)]="boutique.afficher_slogan" /><span>Slogan</span></label>
+        <label class="case-a-cocher"><input type="checkbox" [(ngModel)]="boutique.afficher_telephone" /><span>Téléphone</span></label>
+        <label class="case-a-cocher"><input type="checkbox" [(ngModel)]="boutique.afficher_adresse" /><span>Adresse / ville</span></label>
+        <label class="case-a-cocher"><input type="checkbox" [(ngModel)]="boutique.afficher_email" /><span>Email</span></label>
+        <label class="case-a-cocher"><input type="checkbox" [(ngModel)]="boutique.afficher_numero_fiscal" /><span>Numéro fiscal</span></label>
+        <label class="case-a-cocher"><input type="checkbox" [(ngModel)]="boutique.afficher_site_web" /><span>Site web</span></label>
+        <label class="case-a-cocher"><input type="checkbox" [(ngModel)]="boutique.afficher_message_remerciement" /><span>Message de remerciement</span></label>
+        <label class="case-a-cocher"><input type="checkbox" [(ngModel)]="boutique.afficher_mentions_legales" /><span>Mentions légales</span></label>
+      </div>
+
+      <div class="champ" *ngIf="boutique.afficher_message_remerciement">
+        <label>Message de remerciement (bas de document)</label>
+        <input type="text" [(ngModel)]="boutique.message_remerciement" placeholder="Merci de votre confiance" />
+      </div>
+
+      <div class="champ" *ngIf="boutique.afficher_mentions_legales">
+        <label>Mentions légales</label>
+        <textarea [(ngModel)]="boutique.mentions_legales" rows="3" placeholder="Ex : Produits non repris après vente."></textarea>
+      </div>
+    </div>
+
+    <!-- SECTION 4 : Vente -->
+    <div class="carte-ticket section">
+      <h2>Ventes</h2>
+      <div class="ligne-champs">
+        <div class="champ"><label>Devise</label><input type="text" [(ngModel)]="boutique.devise_principale" /></div>
+        <div class="champ"><label>Seuil d'alerte stock</label><input type="number" [(ngModel)]="boutique.seuil_alerte_stock_defaut" /></div>
+      </div>
+    </div>
+
+    <div class="message-succes" *ngIf="messageSucces">{{ messageSucces }}</div>
+    <div class="message-erreur" *ngIf="messageErreur">{{ messageErreur }}</div>
+
+    <button class="action-principale btn-enregistrer" (click)="enregistrer()" [disabled]="enregistrement">
+      {{ enregistrement ? 'Enregistrement…' : 'Enregistrer les informations' }}
+    </button>
+
+    <!-- SECTION 5 : Apparence (enregistrement immédiat, séparé) -->
+    <div class="carte-ticket section">
+      <h2>Apparence de l'application</h2>
+      <p class="description-section">S'applique immédiatement pour toute votre équipe.</p>
+
+      <div class="choix-type">
+        <button [class.actif]="boutique.apparence_type === 'defaut'" (click)="choisirTypeApparence('defaut')">Par défaut</button>
+        <button [class.actif]="boutique.apparence_type === 'couleur'" (click)="choisirTypeApparence('couleur')">Couleur</button>
+        <button [class.actif]="boutique.apparence_type === 'image'" (click)="choisirTypeApparence('image')">Image</button>
+      </div>
+
+      <div class="section-couleur" *ngIf="boutique.apparence_type === 'couleur'">
+        <div class="swatches">
+          <button *ngFor="let c of couleursPredefinies" class="swatch" [style.background]="c"
+                  [class.selectionne]="boutique.apparence_couleur === c" (click)="choisirCouleur(c)"></button>
+          <label class="swatch-custom">
+            <input type="color" [(ngModel)]="boutique.apparence_couleur" (change)="choisirCouleur(boutique.apparence_couleur)" />
+          </label>
+        </div>
+      </div>
+
+      <div class="section-image" *ngIf="boutique.apparence_type === 'image'">
+        <label class="zone-upload-fond" for="input-fond">
+          <img *ngIf="boutique.fond_image" [src]="boutique.fond_image" class="apercu-fond" />
+          <span *ngIf="!boutique.fond_image" class="placeholder">Choisir une photo (max 4 Mo)</span>
+        </label>
+        <input id="input-fond" type="file" accept="image/*" (change)="onImageFondSelectionnee($event)" hidden />
+
+        <div class="reglage" *ngIf="boutique.fond_image">
+          <label>Intensité du flou</label>
+          <input type="range" min="0" max="30" [(ngModel)]="boutique.apparence_flou" (change)="changerFlou(boutique.apparence_flou)" />
+        </div>
+        <div class="reglage" *ngIf="boutique.fond_image">
+          <label>Assombrissement</label>
+          <input type="range" min="0" max="70" [(ngModel)]="boutique.apparence_assombrissement" (change)="changerAssombrissement(boutique.apparence_assombrissement)" />
+        </div>
+      </div>
+
+      <button class="btn-reinitialiser" (click)="reinitialiserApparence()">Réinitialiser l'apparence</button>
+    </div>
+
+    <!-- SECTION 6 : Accessibilité -->
+    <div class="carte-ticket section">
+      <h2>Accessibilité</h2>
+
+      <div class="ligne-toggle">
+        <div>
+          <strong>Guide vocal</strong>
+          <p>Lecture à voix haute des informations importantes.</p>
+        </div>
+        <button class="toggle" [class.actif]="boutique.vocal_actif" (click)="basculerVocal()">
+          {{ boutique.vocal_actif ? 'Activé' : 'Désactivé' }}
+        </button>
+      </div>
+
+      <div class="ligne-toggle">
+        <div>
+          <strong>Grand texte</strong>
+          <p>Agrandit le texte et les boutons.</p>
+        </div>
+        <button class="toggle" [class.actif]="boutique.texte_agrandi" (click)="basculerTailleTexte()">
+          {{ boutique.texte_agrandi ? 'Activé' : 'Désactivé' }}
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>

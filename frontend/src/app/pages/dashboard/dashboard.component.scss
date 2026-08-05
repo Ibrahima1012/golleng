@@ -1,0 +1,78 @@
+.tableau-bord { padding: 28px 28px 60px; max-width: 1200px; margin: 0 auto; }
+
+.entete {
+  display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; gap: 12px; flex-wrap: wrap;
+
+  .eyebrow { font-family: var(--police-chiffres); font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--texte-secondaire); }
+  h1 { font-size: 28px; margin: 4px 0 2px; }
+  p { margin: 0; color: var(--texte-secondaire); font-size: 14px; }
+}
+
+.actions-entete { display: flex; gap: 8px; }
+
+.bouton-icone {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--bordure); color: var(--indigo-encre);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  &:hover { border-color: var(--or-marche); background: var(--or-doux); }
+}
+
+.chargement { text-align: center; padding: 60px; color: var(--texte-secondaire); }
+
+.grille-stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px;
+}
+
+.carte-stat {
+  padding: 18px; display: flex; align-items: center; gap: 14px;
+
+  div:last-child { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+
+  .label-stat { font-size: 12px; color: var(--texte-secondaire); font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
+  .montant { font-family: var(--police-chiffres); font-size: 21px; font-weight: 700; color: var(--indigo-encre); small { font-size: 12px; color: var(--texte-secondaire); font-weight: 500; } }
+}
+
+.icone-stat {
+  width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+
+  &.vert { background: var(--vert-doux); color: var(--vert-baobab); }
+  &.indigo { background: var(--indigo-doux); color: var(--indigo-encre); }
+  &.or { background: var(--or-doux); color: #A8781F; }
+  &.rouge { background: var(--piment-doux); color: var(--piment); }
+}
+
+.alerte-stock {
+  background: var(--piment-doux); border: 1px solid #EFC3B8; border-radius: var(--rayon);
+  padding: 14px 18px; display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
+  font-weight: 600; color: var(--piment); flex-wrap: wrap;
+
+  .icone { width: 20px; height: 20px; flex-shrink: 0; }
+
+  button {
+    margin-left: auto; padding: 9px 16px; background: var(--piment); color: white; border: none;
+    border-radius: var(--rayon-petit); font-weight: 700; cursor: pointer; font-family: var(--police-titre); font-size: 13px;
+    &:hover { background: #A83824; }
+  }
+}
+
+.grille-raccourcis {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px;
+}
+
+.raccourci {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 20px 8px; border: 1px solid var(--bordure); border-radius: var(--rayon);
+  background: var(--surface); color: var(--indigo-encre);
+  font-size: 13px; font-weight: 600; cursor: pointer;
+
+  .icone { width: 26px; height: 26px; color: var(--indigo-encre); }
+
+  &:hover { border-color: var(--or-marche); background: var(--or-doux); transform: translateY(-2px); }
+
+.bandeau-refus {
+  background: var(--piment-doux); color: var(--piment); padding: 14px 18px;
+  border-radius: var(--rayon-petit); margin-bottom: 20px; font-weight: 600; text-align: center;
+}
+
+}

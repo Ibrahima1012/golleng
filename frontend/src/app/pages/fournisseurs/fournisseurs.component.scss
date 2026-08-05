@@ -1,0 +1,35 @@
+.page-fournisseurs { padding: 32px 24px 60px; max-width: 1000px; margin: 0 auto; }
+
+.entete-page {
+  display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px;
+  .eyebrow { font-family: var(--police-chiffres); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--encre-legere); }
+  h1 { font-size: 28px; margin-top: 4px; }
+}
+
+.bouton-ajouter {
+  background: var(--vert-baobab); color: white; border: none; padding: 14px 22px;
+  border-radius: var(--rayon-petit); font-weight: 700; cursor: pointer;
+}
+
+.chargement, .vide { text-align: center; padding: 40px; color: var(--encre-legere); }
+
+.tableau-fournisseurs { padding: 8px 20px; }
+
+.ligne-tableau {
+  display: grid; grid-template-columns: 1.2fr 1fr 1.5fr auto; align-items: center; gap: 12px;
+  padding: 14px 0; border-bottom: 1px solid var(--sable-fonce);
+  &.entete-tableau { font-size: 12px; text-transform: uppercase; color: var(--encre-legere); font-weight: 700; }
+  .nom-f { font-weight: 600; }
+}
+
+.btn-supprimer { background: var(--piment-clair); color: var(--piment); border: none; padding: 8px 12px; border-radius: var(--rayon-petit); cursor: pointer; }
+
+.modal-fond { position: fixed; inset: 0; background: rgba(22,35,74,0.5); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+.modal-contenu { background: white; padding: 28px; border-radius: var(--rayon); max-width: 400px; width: 100%; h3 { margin-top: 0; } }
+.champ { margin-bottom: 16px; label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; } input { width: 100%; padding: 12px; border: 2px solid var(--bordure); border-radius: var(--rayon-petit); box-sizing: border-box; } }
+.modal-actions {
+  display: flex; gap: 12px; margin-top: 8px;
+  button { flex: 1; padding: 14px; border: none; border-radius: var(--rayon-petit); font-weight: 700; cursor: pointer; }
+  .btn-annuler { background: var(--sable-fonce); }
+  .btn-confirmer { background: var(--vert-baobab); color: white; }
+}

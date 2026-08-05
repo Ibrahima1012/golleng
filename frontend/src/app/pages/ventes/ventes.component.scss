@@ -1,0 +1,91 @@
+.page-ventes { padding: 28px 24px 60px; max-width: 1200px; margin: 0 auto; }
+
+.entete-page {
+  margin-bottom: 6px;
+  .eyebrow { font-family: var(--police-chiffres); font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--texte-secondaire); }
+  h1 { font-size: 26px; margin-top: 4px; }
+}
+
+.onglets {
+  display: flex; gap: 8px; margin: 14px 0 20px;
+  button {
+    padding: 10px 18px; background: var(--surface); border: 1px solid var(--bordure);
+    border-radius: 30px; cursor: pointer; font-weight: 600; color: var(--texte-secondaire); font-size: 13px;
+    &.actif { background: var(--indigo-encre); color: white; border-color: var(--indigo-encre); }
+  }
+}
+
+.chargement, .vide { text-align: center; padding: 40px; color: var(--texte-secondaire); }
+
+.tableau-ventes { padding: 6px 20px; }
+
+.ligne-tableau {
+  display: grid; grid-template-columns: 1fr 1.2fr 0.8fr 1fr 0.8fr 1fr auto; align-items: center; gap: 10px;
+  padding: 12px 0; border-bottom: 1px solid var(--bordure); font-size: 13px;
+
+  &.entete-tableau { font-size: 11px; text-transform: uppercase; color: var(--texte-secondaire); font-weight: 700; }
+  &.annulee { opacity: 0.55; }
+  .montant { font-family: var(--police-chiffres); font-weight: 700; }
+  .date-mvt { color: var(--texte-secondaire); font-size: 12px; }
+}
+
+.ligne-tableau-creances {
+  display: grid; grid-template-columns: 1fr 1.3fr 0.9fr 0.9fr 1fr auto; align-items: center; gap: 10px;
+  padding: 12px 0; border-bottom: 1px solid var(--bordure); font-size: 13px;
+
+  &.entete-tableau { font-size: 11px; text-transform: uppercase; color: var(--texte-secondaire); font-weight: 700; }
+  .montant { font-family: var(--police-chiffres); font-weight: 700; }
+  .reste-du { color: var(--piment); }
+  .date-mvt { color: var(--texte-secondaire); font-size: 12px; }
+}
+
+.grille-resume-creances {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px;
+}
+
+.carte-resume {
+  padding: 18px; display: flex; flex-direction: column; gap: 8px;
+  .montant-resume { font-family: var(--police-chiffres); font-size: 24px; font-weight: 700; color: var(--indigo-encre); }
+}
+
+.actions-ligne { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.btn-voir, .btn-annuler-vente, .btn-payer, .btn-corriger {
+  padding: 7px 12px; border: none; border-radius: var(--rayon-petit); cursor: pointer; font-weight: 600; font-size: 12px;
+}
+.btn-voir { background: var(--indigo-doux); color: var(--indigo-encre); &:hover { background: #DCE2F2; } }
+.btn-annuler-vente { background: var(--piment-doux); color: var(--piment); &:hover { background: #F8D9D1; } }
+.btn-payer { background: var(--vert-doux); color: var(--vert-baobab); &:hover { background: #D3ECDF; } }
+.btn-corriger { background: var(--or-doux); color: #A8781F; &:hover { background: #F5E4C4; } }
+
+.modal-fond { position: fixed; inset: 0; background: rgba(22,35,74,0.4); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+.modal-facture { max-width: 400px !important; padding: 0 !important; background: transparent !important; box-shadow: none !important; }
+
+.recu {
+  padding: 22px; font-family: var(--police-chiffres); font-size: 13px; margin-bottom: 14px;
+  h3 { text-align: center; font-family: var(--police-titre); }
+  hr { border: none; border-top: 1px dashed var(--bordure); }
+  .ligne { display: flex; justify-content: space-between; margin: 6px 0; }
+  .slogan { text-align: center; font-style: italic; font-size: 12px; color: var(--texte-secondaire); margin: 2px 0 8px; }
+  .centre { text-align: center; }
+  .logo-recu { max-width: 70px; display: block; margin: 0 auto 10px; }
+  .mentions { font-size: 10px; color: var(--texte-secondaire); text-align: center; margin-top: 10px; white-space: pre-line; }
+}
+
+.actions-facture {
+  display: flex; gap: 10px;
+  button { flex: 1; padding: 13px; border: none; border-radius: var(--rayon-petit); font-weight: 700; cursor: pointer; font-size: 14px; }
+  .btn-annuler { background: var(--surface); border: 1px solid var(--bordure); color: var(--texte-principal); }
+  .btn-imprimer-facture { background: var(--indigo-encre); color: white; }
+}
+
+.modal-contenu {
+  background: var(--surface); padding: 26px; border-radius: var(--rayon); max-width: 400px; width: 100%;
+  h3 { margin-top: 0; font-size: 17px; }
+  p { color: var(--texte-secondaire); font-size: 14px; }
+  .champ { margin: 14px 0; label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--texte-secondaire); } input, select { width: 100%; padding: 12px; border: 1px solid var(--bordure); border-radius: var(--rayon-petit); box-sizing: border-box; } }
+  .avertissement { font-size: 12px; color: var(--piment); background: var(--piment-doux); padding: 10px; border-radius: var(--rayon-petit); margin: 10px 0; }
+  .modal-actions { display: flex; gap: 10px; margin-top: 12px; }
+  button { flex: 1; padding: 12px; border: none; border-radius: var(--rayon-petit); font-weight: 700; cursor: pointer; font-size: 14px; }
+  .btn-confirmer { background: var(--corail-action); color: white; &:hover { background: var(--corail-action-hover); } }
+}

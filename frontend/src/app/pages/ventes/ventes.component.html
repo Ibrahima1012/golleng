@@ -1,0 +1,174 @@
+<div class="page-ventes entree-page">
+  <div class="entete-page">
+    <span class="eyebrow">Historique</span>
+    <h1>Ventes</h1>
+  </div>
+
+  <div class="onglets">
+    <button [class.actif]="ongletActif === 'toutes'" (click)="changerOnglet('toutes')">Toutes les ventes</button>
+    <button [class.actif]="ongletActif === 'creances'" (click)="changerOnglet('creances')">Créances en cours</button>
+  </div>
+
+  <!-- Onglet : toutes les ventes -->
+  <div *ngIf="ongletActif === 'toutes'">
+    <div *ngIf="chargement" class="chargement">Chargement…</div>
+
+    <div class="carte-ticket tableau-ventes" *ngIf="!chargement">
+      <div class="ligne-tableau entete-tableau">
+        <span>Facture</span><span>Client</span><span>Montant</span><span>Statut paiement</span><span>Statut</span><span>Date</span><span></span>
+      </div>
+      <div class="ligne-tableau" *ngFor="let v of ventes" [class.annulee]="v.statut === 'ANNULEE'">
+        <span>{{ v.numero_facture }}</span>
+        <span>{{ v.client_nom || 'Client de passage' }}</span>
+        <span class="montant">{{ v.montant_total }} F</span>
+        <span>
+          <span class="tampon" [class.tampon-vert]="v.statut_paiement === 'PAYE'" [class.tampon-rouge]="v.statut_paiement === 'IMPAYE'" [class.tampon-or]="v.statut_paiement === 'PARTIEL'">
+            {{ v.statut_paiement }}
+          </span>
+        </span>
+        <span>
+          <span class="tampon" [class.tampon-vert]="v.statut === 'VALIDEE'" [class.tampon-rouge]="v.statut === 'ANNULEE'">
+            {{ v.statut === 'ANNULEE' ? 'Annulée' : 'Validée' }}
+          </span>
+        </span>
+        <span class="date-mvt">{{ v.date_vente | date:'dd/MM/yyyy HH:mm' }}</span>
+        <div class="actions-ligne">
+          <button class="btn-voir" (click)="voirRecu(v)">Reçu</button>
+          <button class="btn-payer" *ngIf="v.statut_paiement !== 'PAYE' && v.statut === 'VALIDEE'" (click)="ouvrirPaiement(v)">Payer</button>
+          <button class="btn-corriger" *ngIf="authService.peutGerer() && v.statut === 'VALIDEE'" (click)="ouvrirCorrection(v)">Corriger</button>
+          <button class="btn-annuler-vente" *ngIf="v.statut === 'VALIDEE'" (click)="ouvrirAnnulation(v)">Annuler</button>
+        </div>
+      </div>
+      <div *ngIf="ventes.length === 0" class="vide">Aucune vente enregistrée.</div>
+    </div>
+  </div>
+
+  <!-- Onglet : créances en cours -->
+  <div *ngIf="ongletActif === 'creances'">
+    <div *ngIf="chargementCreances" class="chargement">Chargement…</div>
+
+    <div *ngIf="!chargementCreances && creances">
+      <div class="grille-resume-creances">
+        <div class="carte-ticket carte-resume">
+          <span class="tampon tampon-rouge">Total dû</span>
+          <span class="montant-resume">{{ creances.total_creances }} FCFA</span>
+        </div>
+        <div class="carte-ticket carte-resume">
+          <span class="tampon tampon-indigo">Clients concernés</span>
+          <span class="montant-resume">{{ creances.nombre_clients }}</span>
+        </div>
+      </div>
+
+      <div class="carte-ticket tableau-ventes">
+        <div class="ligne-tableau-creances entete-tableau">
+          <span>Facture</span><span>Client</span><span>Total</span><span>Reste dû</span><span>Date</span><span></span>
+        </div>
+        <div class="ligne-tableau-creances" *ngFor="let v of creances.ventes">
+          <span>{{ v.numero_facture }}</span>
+          <span>{{ v.client_nom || 'Client de passage' }}</span>
+          <span class="montant">{{ v.montant_total }} F</span>
+          <span class="montant reste-du">{{ v.montant_restant }} F</span>
+          <span class="date-mvt">{{ v.date_vente | date:'dd/MM/yyyy' }}</span>
+          <button class="btn-payer" (click)="ouvrirPaiement(v)">Encaisser</button>
+        </div>
+        <div *ngIf="creances.ventes.length === 0" class="vide">Aucune créance en cours. Tous vos clients sont à jour !</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale : Reçu -->
+  <div class="modal-fond" *ngIf="venteAImprimer">
+    <div class="modal-contenu modal-facture">
+      <div class="carte-ticket recu" id="recu-historique">
+        <img *ngIf="boutique?.afficher_logo && boutique?.logo" [src]="boutique.logo" class="logo-recu" alt="" />
+        <h3>{{ boutique?.nom || 'Ma Boutique' }}</h3>
+        <p class="slogan" *ngIf="boutique?.afficher_slogan && boutique?.slogan">{{ boutique.slogan }}</p>
+        <p class="centre" *ngIf="boutique?.afficher_telephone && boutique?.telephone">Tél : {{ boutique.telephone }}</p>
+        <p class="centre" *ngIf="boutique?.afficher_adresse && boutique?.adresse">{{ boutique.adresse }}<span *ngIf="boutique?.ville">, {{ boutique.ville }}</span></p>
+        <p class="centre" *ngIf="boutique?.afficher_email && boutique?.email">{{ boutique.email }}</p>
+        <p class="centre" *ngIf="boutique?.afficher_numero_fiscal && boutique?.numero_fiscal">{{ boutique.numero_fiscal }}</p>
+        <p class="centre" *ngIf="boutique?.afficher_site_web && boutique?.site_web">{{ boutique.site_web }}</p>
+        <hr />
+        <p class="centre">Facture N° {{ venteAImprimer.numero_facture }}</p>
+        <p class="centre" *ngIf="venteAImprimer.statut === 'ANNULEE'" style="font-weight:700;">— ANNULÉE —</p>
+        <hr />
+        <div class="ligne" *ngFor="let l of venteAImprimer.lignes">
+          <span>{{ l.produit_nom }} x{{ l.quantite }}</span>
+          <span>{{ l.sous_total }} F</span>
+        </div>
+        <hr />
+        <div class="ligne"><strong>TOTAL</strong><strong>{{ venteAImprimer.montant_total }} F</strong></div>
+        <div class="ligne"><span>Payé</span><span>{{ venteAImprimer.montant_paye }} F</span></div>
+        <div class="ligne" *ngIf="venteAImprimer.montant_restant > 0"><span>Restant</span><span>{{ venteAImprimer.montant_restant }} F</span></div>
+        <p class="centre" style="margin-top:16px;" *ngIf="boutique?.afficher_message_remerciement">{{ boutique?.message_remerciement || 'Merci de votre confiance' }}</p>
+        <p class="mentions" *ngIf="boutique?.afficher_mentions_legales && boutique?.mentions_legales">{{ boutique.mentions_legales }}</p>
+      </div>
+      <div class="actions-facture">
+        <button class="btn-annuler" (click)="fermerRecu()">Fermer</button>
+        <button class="btn-imprimer-facture" (click)="imprimerRecu()">Imprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale : Annulation -->
+  <div class="modal-fond" *ngIf="venteAAnnuler">
+    <div class="modal-contenu">
+      <h3>Annuler la vente {{ venteAAnnuler.numero_facture }}</h3>
+      <p>Le stock des produits sera automatiquement remis à jour. Cette action est définitive.</p>
+      <div class="champ">
+        <label>Motif de l'annulation</label>
+        <input type="text" [(ngModel)]="motifAnnulation" placeholder="Ex : erreur du client, produit rendu…" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-annuler" (click)="fermerAnnulation()">Retour</button>
+        <button class="btn-confirmer" (click)="confirmerAnnulation()">Confirmer l'annulation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale : Compléter un paiement -->
+  <div class="modal-fond" *ngIf="venteAPayer">
+    <div class="modal-contenu">
+      <h3>Compléter le paiement</h3>
+      <p>Facture {{ venteAPayer.numero_facture }} — Solde restant : <strong>{{ venteAPayer.montant_restant }} F</strong></p>
+
+      <div class="champ">
+        <label>Montant versé maintenant</label>
+        <input type="number" [(ngModel)]="montantComplementVente" [max]="venteAPayer.montant_restant" />
+      </div>
+
+      <div class="champ">
+        <label>Mode de paiement</label>
+        <select [(ngModel)]="modePaiementComplement">
+          <option value="ESPECES">Espèces</option>
+          <option value="MOBILE_MONEY">Mobile Money</option>
+          <option value="CARTE">Carte</option>
+        </select>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-annuler" (click)="fermerPaiement()">Annuler</button>
+        <button class="btn-confirmer" (click)="confirmerPaiement()">Enregistrer le paiement</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale : Correction manuelle (Gérant/Propriétaire) -->
+  <div class="modal-fond" *ngIf="venteACorrigier">
+    <div class="modal-contenu">
+      <h3>Corriger le paiement</h3>
+      <p>Facture {{ venteACorrigier.numero_facture }} — Total : {{ venteACorrigier.montant_total }} F</p>
+      <p class="avertissement">Cette action modifie directement le montant payé enregistré. Elle est tracée dans le journal d'activité.</p>
+
+      <div class="champ">
+        <label>Montant réellement payé</label>
+        <input type="number" [(ngModel)]="montantCorrige" [max]="venteACorrigier.montant_total" min="0" />
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-annuler" (click)="fermerCorrection()">Annuler</button>
+        <button class="btn-confirmer" (click)="confirmerCorrection()">Confirmer la correction</button>
+      </div>
+    </div>
+  </div>
+</div>

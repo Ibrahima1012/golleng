@@ -1,0 +1,52 @@
+<div class="page-connexion">
+  <div class="carte-connexion carte-ticket entree-page">
+    <div class="logo-section">
+      <span class="pastille-logo">G</span>
+      <h1>Golleng</h1>
+      <p>Gérez votre commerce facilement</p>
+    </div>
+
+    <form (ngSubmit)="seConnecter()">
+      <div class="champ">
+        <label for="username">Nom d'utilisateur</label>
+        <input
+          id="username"
+          type="text"
+          [(ngModel)]="username"
+          name="username"
+          placeholder="Votre nom d'utilisateur"
+          autocomplete="username"
+        />
+      </div>
+
+      <div class="champ">
+        <label for="password">Mot de passe</label>
+        <input
+          id="password"
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          placeholder="Votre mot de passe"
+          autocomplete="current-password"
+        />
+      </div>
+
+      <div class="message-erreur" *ngIf="messageErreur">
+        {{ messageErreur }}
+      </div>
+
+      <button
+        type="submit"
+        class="bouton-connexion"
+        [disabled]="chargement">
+        {{ chargement ? 'Connexion en cours...' : 'Se connecter' }}
+      </button>
+    </form>
+
+    <p class="lien-bas">
+      Pas encore de boutique ?
+      <a routerLink="/inscription">Créer un compte</a>
+    </p>
+
+  </div>
+</div>

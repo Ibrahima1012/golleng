@@ -1,0 +1,75 @@
+<div class="page-stocks entree-page">
+  <div class="entete-page">
+    <span class="eyebrow">Inventaire</span>
+    <h1>Stocks</h1>
+  </div>
+
+  <div class="onglets">
+    <button [class.actif]="ongletActif === 'stocks'" (click)="changerOnglet('stocks')">Stocks actuels</button>
+    <button [class.actif]="ongletActif === 'historique'" (click)="changerOnglet('historique')">Historique</button>
+  </div>
+
+  <div *ngIf="ongletActif === 'stocks'">
+    <div *ngIf="chargement" class="chargement">Chargement…</div>
+
+    <div class="tableau-stocks carte-ticket" *ngIf="!chargement">
+      <div class="ligne-tableau entete-tableau">
+        <span>Produit</span><span>Quantité</span><span>Statut</span><span></span>
+      </div>
+      <div class="ligne-tableau" *ngFor="let s of stocks">
+        <span class="nom-produit">{{ s.produit_nom }}</span>
+        <span class="quantite">{{ s.quantite }}</span>
+        <span>
+          <span class="tampon" [class.tampon-rouge]="s.en_alerte" [class.tampon-vert]="!s.en_alerte">
+            {{ s.en_alerte ? 'Stock faible' : 'Stock OK' }}
+          </span>
+        </span>
+        <button class="btn-ajuster" (click)="ouvrirAjustement(s)">Ajuster</button>
+      </div>
+      <div *ngIf="stocks.length === 0" class="vide">Aucun produit en stock pour le moment.</div>
+    </div>
+  </div>
+
+  <div *ngIf="ongletActif === 'historique'">
+    <div class="tableau-stocks carte-ticket">
+      <div class="ligne-tableau-histo entete-tableau">
+        <span>Produit</span><span>Type</span><span>Quantité</span><span>Avant → Après</span><span>Date</span>
+      </div>
+      <div class="ligne-tableau-histo" *ngFor="let m of mouvements">
+        <span>{{ m.produit_nom }}</span>
+        <span>{{ traductionMouvement(m.type_mouvement) }}</span>
+        <span class="quantite">{{ m.quantite }}</span>
+        <span>{{ m.quantite_avant }} → {{ m.quantite_apres }}</span>
+        <span class="date-mvt">{{ m.date_mouvement | date:'dd/MM/yyyy HH:mm' }}</span>
+      </div>
+      <div *ngIf="mouvements.length === 0" class="vide">Aucun mouvement enregistré.</div>
+    </div>
+  </div>
+
+  <div class="modal-fond" *ngIf="produitAAjuster">
+    <div class="modal-contenu">
+      <h3>Ajuster : {{ produitAAjuster.produit_nom }}</h3>
+      <p class="quantite-actuelle">Quantité actuelle : <strong>{{ produitAAjuster.quantite }}</strong></p>
+
+      <div class="type-ajustement">
+        <button [class.actif]="typeAjustement === 'AJUSTEMENT_POSITIF'" (click)="typeAjustement = 'AJUSTEMENT_POSITIF'">Ajouter</button>
+        <button [class.actif]="typeAjustement === 'AJUSTEMENT_NEGATIF'" (click)="typeAjustement = 'AJUSTEMENT_NEGATIF'">Retirer</button>
+      </div>
+
+      <div class="champ">
+        <label>Quantité</label>
+        <input type="number" [(ngModel)]="quantiteAjustement" min="1" />
+      </div>
+
+      <div class="champ">
+        <label>Motif</label>
+        <input type="text" [(ngModel)]="motifAjustement" placeholder="Ex : produit périmé, erreur de comptage…" />
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-annuler" (click)="fermerAjustement()">Annuler</button>
+        <button class="btn-confirmer" (click)="confirmerAjustement()">Confirmer</button>
+      </div>
+    </div>
+  </div>
+</div>

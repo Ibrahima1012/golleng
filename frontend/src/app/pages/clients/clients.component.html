@@ -1,0 +1,65 @@
+<div class="page-clients">
+  <div class="entete-page">
+    <div>
+      <span class="eyebrow">Relation client</span>
+      <h1>👥 Mes Clients</h1>
+    </div>
+    <button class="bouton-ajouter" (click)="ouvrirFormulaire()">+ Ajouter un client</button>
+  </div>
+
+  <div *ngIf="chargement" class="chargement">Chargement...</div>
+
+  <div class="grille-clients" *ngIf="!chargement">
+    <div class="carte-ticket carte-client" *ngFor="let c of clients" (click)="voirHistorique(c)">
+      <div class="avatar-client">{{ c.nom.charAt(0).toUpperCase() }}</div>
+      <div class="infos-client">
+        <h3>{{ c.nom }}</h3>
+        <p *ngIf="c.telephone">📞 {{ c.telephone }}</p>
+        <div class="stats-client">
+          <span class="tampon tampon-or">{{ c.nombre_achats }} achat(s)</span>
+          <span class="total-achats">{{ c.total_achats }} FCFA</span>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="clients.length === 0" class="vide">Aucun client enregistré pour le moment.</div>
+  </div>
+
+  <!-- Formulaire ajout client -->
+  <div class="modal-fond" *ngIf="afficherFormulaire">
+    <div class="modal-contenu">
+      <h3>Nouveau client</h3>
+      <div class="champ">
+        <label>Nom *</label>
+        <input type="text" [(ngModel)]="nouveauClient.nom" placeholder="Nom complet" />
+      </div>
+      <div class="champ">
+        <label>Téléphone</label>
+        <input type="text" [(ngModel)]="nouveauClient.telephone" placeholder="7X XXX XX XX" />
+      </div>
+      <div class="champ">
+        <label>Adresse</label>
+        <input type="text" [(ngModel)]="nouveauClient.adresse" placeholder="Quartier, ville..." />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-annuler" (click)="fermerFormulaire()">Annuler</button>
+        <button class="btn-confirmer" (click)="enregistrerClient()">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Historique d'achats -->
+  <div class="modal-fond" *ngIf="clientHistorique">
+    <div class="modal-contenu modal-large">
+      <h3>Historique — {{ clientHistorique.nom }}</h3>
+      <div class="liste-historique">
+        <div class="item-historique" *ngFor="let v of historiqueVentes">
+          <span>{{ v.numero_facture }}</span>
+          <span>{{ v.date_vente | date:'dd/MM/yyyy' }}</span>
+          <span class="montant">{{ v.montant_total }} F</span>
+        </div>
+        <div *ngIf="historiqueVentes.length === 0" class="vide">Aucun achat pour ce client.</div>
+      </div>
+      <button class="btn-annuler" style="width:100%; margin-top:16px;" (click)="fermerHistorique()">Fermer</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,68 @@
+.page-rapports { padding: 32px 24px 60px; max-width: 1100px; margin: 0 auto; }
+
+.entete-page {
+  display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 20px;
+  .eyebrow { font-family: var(--police-chiffres); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--encre-legere); }
+  h1 { font-size: 28px; margin-top: 4px; }
+}
+
+.bouton-icone {
+  font-size: 22px; background: white; border: 2px solid var(--bordure); border-radius: 50%;
+  width: 52px; height: 52px; cursor: pointer;
+  &:hover { border-color: var(--or-marche); }
+}
+
+.selecteur-periode {
+  display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap;
+  button {
+    padding: 14px 20px; background: white; border: 2px solid var(--bordure); border-radius: 30px;
+    cursor: pointer; font-weight: 700; font-size: 15px; color: var(--encre-legere);
+    &.actif { background: var(--indigo-encre); color: white; border-color: var(--indigo-encre); }
+    &:hover:not(.actif) { border-color: var(--or-marche); }
+  }
+}
+
+.chargement { text-align: center; padding: 60px; color: var(--encre-legere); }
+
+.grille-cles {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 28px;
+}
+
+.carte-cle {
+  padding: 22px 20px 20px; display: flex; flex-direction: column; gap: 8px;
+  .tampon { align-self: flex-start; }
+  .chiffre { font-family: var(--police-chiffres); font-size: 28px; font-weight: 700; color: var(--indigo-encre); small { font-size: 14px; color: var(--encre-legere); } }
+  .sous-label { font-size: 13px; color: var(--encre-legere); }
+}
+
+.section-top-produits {
+  padding: 26px;
+  h2 { margin-bottom: 20px; font-size: 20px; }
+}
+
+.vide { text-align: center; padding: 30px; color: var(--encre-legere); }
+
+.ligne-produit {
+  display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 14px;
+  padding: 14px 0; border-bottom: 1px solid var(--sable-fonce);
+
+  &:last-child { border-bottom: none; }
+
+  .rang {
+    width: 32px; height: 32px; border-radius: 50%; background: var(--sable-fonce);
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-family: var(--police-chiffres);
+  }
+
+  .details-produit { display: flex; flex-direction: column; gap: 6px; }
+
+  .nom-quantite {
+    display: flex; justify-content: space-between; font-size: 14px;
+    strong { color: var(--indigo-encre); }
+    span { color: var(--encre-legere); }
+  }
+
+  .barre-fond { height: 8px; background: var(--sable-fonce); border-radius: 8px; overflow: hidden; }
+  .barre-remplie { height: 100%; background: linear-gradient(90deg, var(--or-marche), var(--vert-baobab)); border-radius: 8px; }
+
+  .montant-produit { font-family: var(--police-chiffres); font-weight: 700; color: var(--vert-baobab); white-space: nowrap; }
+}

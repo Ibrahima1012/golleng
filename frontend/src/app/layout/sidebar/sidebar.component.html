@@ -1,0 +1,47 @@
+<button class="bouton-menu-mobile" (click)="basculerMenu()" aria-label="Menu">
+  <svg *ngIf="!menuOuvert" class="icone" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  <svg *ngIf="menuOuvert" class="icone" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+
+<nav class="sidebar" [class.ouverte]="menuOuvert" [class.reduite]="reduite">
+  <div class="logo-sidebar">
+    <span class="pastille-logo">G</span>
+    <div class="texte-logo">
+      <strong>Golleng</strong>
+      <span class="nom-boutique">{{ nomBoutique }}</span>
+    </div>
+    <button class="bouton-reduire" (click)="basculerReduction()" title="Réduire le menu">
+      <svg class="icone" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+  </div>
+
+  <div class="liens-menu">
+    <a *ngFor="let lien of liensMenu"
+       [routerLink]="lien.chemin"
+       routerLinkActive="actif"
+       (click)="fermerMenu()"
+       [title]="lien.label"
+       class="lien-menu">
+
+      <svg *ngIf="lien.icone === 'accueil'" class="icone" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg>
+      <svg *ngIf="lien.icone === 'caisse'" class="icone" viewBox="0 0 24 24"><path d="M4 4h16v5H4zM4 9v11h16V9M9 13h6"/></svg>
+      <svg *ngIf="lien.icone === 'produits'" class="icone" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg>
+      <svg *ngIf="lien.icone === 'stocks'" class="icone" viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
+      <svg *ngIf="lien.icone === 'achats'" class="icone" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8zM9 8V6a3 3 0 016 0v2"/></svg>
+      <svg *ngIf="lien.icone === 'clients'" class="icone" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5M16 8.2a3 3 0 110 5.8M20.5 20c0-2.6-1.7-4.6-4-5.2"/></svg>
+      <svg *ngIf="lien.icone === 'fournisseurs'" class="icone" viewBox="0 0 24 24"><path d="M2 8h11v9H2zM13 11h4l4 3v3h-8zM6 20a1.6 1.6 0 100-3.2 1.6 1.6 0 000 3.2zM17.5 20a1.6 1.6 0 100-3.2 1.6 1.6 0 000 3.2z"/></svg>
+      <svg *ngIf="lien.icone === 'rapports'" class="icone" viewBox="0 0 24 24"><path d="M4 19V13M10 19V7M16 19v-5M4 19h16M18 4l-5 5-3-3-6 6"/></svg>
+      <svg *ngIf="lien.icone === 'parametres'" class="icone" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.6-2-3.4-2.3.9a7 7 0 00-2-1.2L14 3h-4l-.6 2.5a7 7 0 00-2 1.2l-2.3-.9-2 3.4 2 1.6a7 7 0 000 2.4l-2 1.6 2 3.4 2.3-.9a7 7 0 002 1.2L10 21h4l.6-2.5a7 7 0 002-1.2l2.3.9 2-3.4-2-1.6c.07-.4.1-.8.1-1.2z"/></svg>
+      <svg *ngIf="lien.icone === 'ventes'" class="icone" viewBox="0 0 24 24"><path d="M4 19V13M10 19V7M16 19v-5M4 19h16M18 4l-5 5-3-3-6 6"/></svg>
+      <svg *ngIf="lien.icone === 'equipe'" class="icone" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5M15 3.5v6M12 6.5h6"/></svg>
+
+      <span class="etiquette">{{ lien.label }}</span>
+    </a>
+  </div>
+
+  <button class="bouton-reduire-bas" (click)="basculerReduction()" *ngIf="reduite" title="Agrandir le menu">
+    <svg class="icone" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+</nav>
+
+<div class="fond-mobile" *ngIf="menuOuvert" (click)="fermerMenu()"></div>

@@ -1,0 +1,114 @@
+.bouton-menu-mobile {
+  display: none;
+  position: fixed; top: 14px; left: 14px; z-index: 200;
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--bordure);
+  color: var(--indigo-encre);
+  align-items: center; justify-content: center;
+  box-shadow: var(--ombre-carte); cursor: pointer;
+
+  @media (max-width: 900px) { display: flex; }
+}
+
+.sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0; width: 220px;
+  background: var(--surface);
+  border-right: 1px solid var(--bordure);
+  display: flex; flex-direction: column;
+  padding: 20px 14px;
+  z-index: 150;
+  transition: transform 0.25s ease, width 0.22s ease, padding 0.22s ease;
+
+  &.reduite {
+    width: 74px;
+    padding: 20px 10px;
+    .texte-logo, .etiquette, .bouton-reduire { display: none; }
+    .lien-menu { justify-content: center; }
+    .logo-sidebar { justify-content: center; }
+  }
+
+  @media (max-width: 1180px) and (min-width: 901px) {
+    &:not(.reduite) {
+      width: 76px;
+      .texte-logo, .etiquette, .bouton-reduire { display: none; }
+      .lien-menu { justify-content: center; }
+      .logo-sidebar { justify-content: center; }
+    }
+  }
+
+  @media (max-width: 900px) {
+    width: 240px;
+    transform: translateX(-100%);
+    &.ouverte { transform: translateX(0); box-shadow: var(--ombre-flottante); }
+  }
+}
+
+.logo-sidebar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 8px 20px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--bordure);
+
+  .pastille-logo {
+    width: 38px; height: 38px; border-radius: 11px;
+    background: linear-gradient(135deg, var(--indigo-encre), #24356E);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--police-titre); font-weight: 700; font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .texte-logo { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+  strong { font-family: var(--police-titre); font-size: 15px; color: var(--indigo-encre); }
+  .nom-boutique {
+    font-size: 12px; color: var(--texte-secondaire);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+
+  .bouton-reduire {
+    width: 28px; height: 28px; border-radius: 8px; border: none; background: var(--fond-app);
+    display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+    color: var(--texte-secondaire);
+    .icone { width: 16px; height: 16px; }
+    &:hover { background: var(--indigo-doux); color: var(--indigo-encre); }
+  }
+}
+
+.liens-menu { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+
+.lien-menu {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 12px;
+  border-radius: var(--rayon-petit);
+  color: var(--texte-secondaire);
+  text-decoration: none;
+  font-size: 14px; font-weight: 500;
+  transition: background var(--transition-douce), color var(--transition-douce);
+
+  .icone { width: 20px; height: 20px; flex-shrink: 0; }
+  .etiquette { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  &:hover { background: var(--fond-app); color: var(--indigo-encre); }
+
+  &.actif {
+    background: var(--indigo-doux);
+    color: var(--indigo-encre);
+    font-weight: 700;
+  }
+}
+
+.bouton-reduire-bas {
+  margin-top: 10px; width: 100%; padding: 10px; border: none; border-radius: var(--rayon-petit);
+  background: var(--fond-app); color: var(--texte-secondaire); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  .icone { width: 16px; height: 16px; }
+  &:hover { background: var(--indigo-doux); color: var(--indigo-encre); }
+}
+
+.fond-mobile {
+  display: none;
+  @media (max-width: 900px) {
+    display: block; position: fixed; inset: 0;
+    background: rgba(22,35,74,0.35); z-index: 140;
+  }
+}

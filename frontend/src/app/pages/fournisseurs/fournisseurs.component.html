@@ -1,0 +1,48 @@
+<div class="page-fournisseurs">
+  <div class="entete-page">
+    <div>
+      <span class="eyebrow">Approvisionnement</span>
+      <h1>🚚 Mes Fournisseurs</h1>
+    </div>
+    <button class="bouton-ajouter" (click)="ouvrirFormulaire()">+ Ajouter un fournisseur</button>
+  </div>
+
+  <div *ngIf="chargement" class="chargement">Chargement...</div>
+
+  <div class="carte-ticket tableau-fournisseurs" *ngIf="!chargement">
+    <div class="ligne-tableau entete-tableau">
+      <span>Nom</span><span>Téléphone</span><span>Adresse</span><span></span>
+    </div>
+    <div class="ligne-tableau" *ngFor="let f of fournisseurs">
+      <span class="nom-f">{{ f.nom }}</span>
+      <span>{{ f.telephone || '—' }}</span>
+      <span>{{ f.adresse || '—' }}</span>
+      <button class="btn-supprimer" (click)="demanderSuppression(f)">🗑️</button>
+    </div>
+    <div *ngIf="fournisseurs.length === 0" class="vide">Aucun fournisseur enregistré.</div>
+  </div>
+
+  <div class="modal-fond" *ngIf="afficherFormulaire">
+    <div class="modal-contenu">
+      <h3>Nouveau fournisseur</h3>
+      <div class="champ"><label>Nom *</label><input type="text" [(ngModel)]="nouveauFournisseur.nom" /></div>
+      <div class="champ"><label>Téléphone</label><input type="text" [(ngModel)]="nouveauFournisseur.telephone" /></div>
+      <div class="champ"><label>Adresse</label><input type="text" [(ngModel)]="nouveauFournisseur.adresse" /></div>
+      <div class="modal-actions">
+        <button class="btn-annuler" (click)="fermerFormulaire()">Annuler</button>
+        <button class="btn-confirmer" (click)="enregistrer()">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-fond" *ngIf="fournisseurASupprimer">
+    <div class="modal-contenu">
+      <h3>Confirmer la suppression</h3>
+      <p>Supprimer "{{ fournisseurASupprimer.nom }}" ?</p>
+      <div class="modal-actions">
+        <button class="btn-annuler" (click)="annulerSuppression()">Annuler</button>
+        <button class="btn-confirmer" (click)="confirmerSuppression()">Oui, supprimer</button>
+      </div>
+    </div>
+  </div>
+</div>

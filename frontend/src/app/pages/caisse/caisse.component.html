@@ -1,0 +1,440 @@
+<div class="page-caisse">
+
+  <!-- Vue normale : recherche + panier -->
+  <div class="grille-caisse" *ngIf="!venteReussie">
+
+    <!-- Colonne recherche -->
+    <div class="colonne-recherche">
+
+      <h1>🧾 Caisse</h1>
+
+      <div class="barre-recherche-produit">
+        <input
+          type="text"
+          placeholder="🔍 Nom ou code-barres du produit..."
+          [(ngModel)]="texteRecherche"
+          (input)="rechercherProduits()"
+          autofocus
+        />
+      </div>
+
+
+      <div class="resultats-recherche" *ngIf="produitsTrouves.length > 0">
+
+        <div
+          class="resultat-produit"
+          *ngFor="let p of produitsTrouves"
+          (click)="ajouterAuPanier(p)"
+        >
+
+          <img [src]="p.image || 'assets/produit-defaut.png'" />
+
+          <div class="infos">
+            <strong>{{ p.nom }}</strong>
+            <span>
+              {{ p.prix_vente }} FCFA · Stock : {{ p.quantite_stock }}
+            </span>
+          </div>
+
+          <span class="btn-plus-rond">
+            +
+          </span>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="client-select">
+
+        <label>👤 Client (optionnel)</label>
+
+        <select [(ngModel)]="clientSelectionne">
+
+          <option [ngValue]="null">
+            Client de passage
+          </option>
+
+          <option
+            *ngFor="let c of clients"
+            [ngValue]="c.id"
+          >
+            {{ c.nom }}
+          </option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+
+
+
+
+    <!-- Colonne panier -->
+    <ng-container *ngIf="panierService.lignes$ | async as panier">
+
+      <div class="colonne-panier carte-ticket">
+
+        <h2>Panier</h2>
+
+
+
+        <div
+          class="vide-panier"
+          *ngIf="panier.length === 0"
+        >
+          Panier vide. Ajoutez des produits.
+        </div>
+
+
+
+
+        <div
+          class="ligne-panier"
+          *ngFor="let ligne of panier"
+        >
+
+          <div class="nom-ligne">
+            {{ ligne.produit_nom }}
+          </div>
+
+
+
+          <div class="controle-quantite">
+
+            <button
+              (click)="modifierQuantite(ligne, -1)"
+            >
+              −
+            </button>
+
+
+            <span>
+              {{ ligne.quantite }}
+            </span>
+
+
+            <button
+              (click)="modifierQuantite(ligne, 1)"
+            >
+              +
+            </button>
+
+          </div>
+
+
+
+          <div class="sous-total-ligne">
+            {{ ligne.sous_total }} F
+          </div>
+
+
+
+          <button
+            class="retirer"
+            (click)="retirerLigne(ligne)"
+          >
+            ✕
+          </button>
+
+
+        </div>
+
+
+
+
+
+        <hr *ngIf="panier.length > 0">
+
+
+
+
+
+        <div
+          class="total-panier"
+          *ngIf="panier.length > 0"
+        >
+
+          <span>
+            TOTAL
+          </span>
+
+
+          <span class="montant-total">
+            {{ totalPanier }} FCFA
+          </span>
+
+        </div>
+
+
+
+
+
+
+        <!-- Modes paiement -->
+        <div
+          class="modes-paiement"
+          *ngIf="panier.length > 0"
+        >
+
+          <button
+            [class.actif]="modePaiement === 'ESPECES'"
+            (click)="choisirModePaiement('ESPECES')"
+          >
+            💵 Espèces
+          </button>
+
+
+          <button
+            [class.actif]="modePaiement === 'MOBILE_MONEY'"
+            (click)="choisirModePaiement('MOBILE_MONEY')"
+          >
+            📱 Mobile Money
+          </button>
+
+
+          <button
+            [class.actif]="modePaiement === 'CARTE'"
+            (click)="choisirModePaiement('CARTE')"
+          >
+            💳 Carte
+          </button>
+
+
+          <button
+            [class.actif]="modePaiement === 'CREDIT'"
+            (click)="choisirModePaiement('CREDIT')"
+          >
+            ⏳ Crédit
+          </button>
+
+
+        </div>
+
+
+
+
+
+        <!-- Montant reçu -->
+        <div
+          class="champ-montant-recu"
+          *ngIf="panier.length > 0 && modePaiement === 'ESPECES'"
+        >
+
+          <label>
+            Montant reçu
+          </label>
+
+
+          <input
+            type="number"
+            [(ngModel)]="montantRecu"
+            placeholder="0"
+          />
+
+
+
+          <div
+            class="monnaie"
+            *ngIf="montantRecu > 0"
+          >
+
+            Monnaie à rendre :
+
+            <strong>
+              {{ monnaieARendre }} FCFA
+            </strong>
+
+          </div>
+
+
+        </div>
+
+
+
+
+        <div
+          class="message-erreur"
+          *ngIf="messageErreur"
+        >
+          ⚠️ {{ messageErreur }}
+        </div>
+
+
+
+
+
+        <button
+          class="btn-valider-vente"
+          *ngIf="panier.length > 0"
+          (click)="validerVente()"
+          [disabled]="chargement"
+        >
+
+          {{ chargement ? 'Enregistrement...' : '✓ VALIDER LA VENTE' }}
+
+        </button>
+
+
+
+      </div>
+
+
+    </ng-container>
+
+
+  </div>
+
+
+
+
+
+
+
+<!-- Vue succès : reçu -->
+<div
+  class="vue-succes"
+  *ngIf="venteReussie"
+>
+
+  <div
+    class="carte-ticket recu"
+    id="recu-impression"
+  >
+
+    <img 
+      *ngIf="boutique?.logo" 
+      [src]="boutique.logo" 
+      class="logo-recu" 
+      alt="" 
+    />
+
+    <h3>
+      GOLLENG
+    </h3>
+
+
+    <p class="centre">
+      Facture N° {{ venteReussie.numero_facture }}
+    </p>
+
+
+    <hr />
+
+
+    <div
+      class="ligne"
+      *ngFor="let l of venteReussie.lignes"
+    >
+
+      <span>
+        {{ l.produit_nom }} x{{ l.quantite }}
+      </span>
+
+
+      <span>
+        {{ l.sous_total }} F
+      </span>
+
+
+    </div>
+
+
+
+
+    <hr />
+
+
+
+    <div class="ligne">
+
+      <strong>
+        TOTAL
+      </strong>
+
+
+      <strong>
+        {{ venteReussie.montant_total }} F
+      </strong>
+
+    </div>
+
+
+
+
+    <div class="ligne">
+
+      <span>
+        Payé
+      </span>
+
+
+      <span>
+        {{ venteReussie.montant_paye }} F
+      </span>
+
+
+    </div>
+
+
+
+
+    <div
+      class="ligne"
+      *ngIf="venteReussie.montant_restant > 0"
+    >
+
+      <span>
+        Restant
+      </span>
+
+
+      <span>
+        {{ venteReussie.montant_restant }} F
+      </span>
+
+
+    </div>
+
+
+
+
+    <p class="centre" style="margin-top:16px;">
+      Merci de votre confiance 🙏
+    </p>
+
+
+  </div>
+
+</div>
+
+
+
+    <div class="actions-succes">
+
+
+      <button
+        class="btn-secondaire"
+        (click)="imprimerRecu()"
+      >
+        🖨️ Imprimer le reçu
+      </button>
+
+
+
+      <button
+        class="btn-nouvelle-vente"
+        (click)="nouvelleVente()"
+      >
+        ➕ Nouvelle vente
+      </button>
+
+
+
+    </div>
+
+
+  </div>

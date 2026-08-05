@@ -1,0 +1,72 @@
+<div class="page-rapports">
+  <div class="entete-page">
+    <div>
+      <span class="eyebrow">Analyse</span>
+      <h1>📈 Rapports de ma boutique</h1>
+    </div>
+    <button class="bouton-icone" (click)="lireResume()" title="Écouter le résumé">🔊</button>
+  </div>
+
+  <!-- Sélecteur de période : gros boutons simples -->
+  <div class="selecteur-periode">
+    <button [class.actif]="periodeActive === 'jour'" (click)="chargerRapport('jour')">Aujourd'hui</button>
+    <button [class.actif]="periodeActive === 'semaine'" (click)="chargerRapport('semaine')">7 derniers jours</button>
+    <button [class.actif]="periodeActive === 'mois'" (click)="chargerRapport('mois')">Ce mois</button>
+    <button [class.actif]="periodeActive === 'annee'" (click)="chargerRapport('annee')">Cette année</button>
+  </div>
+
+  <div *ngIf="chargement" class="chargement">Chargement du rapport...</div>
+
+  <div *ngIf="!chargement && rapport">
+
+    <!-- Chiffres clés en gros -->
+    <div class="grille-cles">
+      <div class="carte-ticket carte-cle">
+        <span class="tampon tampon-indigo">Ventes</span>
+        <span class="chiffre">{{ rapport.nombre_ventes }}</span>
+        <span class="sous-label">Transactions réalisées</span>
+      </div>
+
+      <div class="carte-ticket carte-cle">
+        <span class="tampon tampon-vert">Chiffre d'affaires</span>
+        <span class="chiffre">{{ formatMontant(rapport.chiffre_affaires_total) }}<small> FCFA</small></span>
+        <span class="sous-label">Total des ventes</span>
+      </div>
+
+      <div class="carte-ticket carte-cle">
+        <span class="tampon tampon-or">Encaissé</span>
+        <span class="chiffre">{{ formatMontant(rapport.total_encaisse) }}<small> FCFA</small></span>
+        <span class="sous-label">Réellement reçu en caisse</span>
+      </div>
+
+      <div class="carte-ticket carte-cle" *ngIf="rapport.total_creances > 0">
+        <span class="tampon tampon-rouge">Créances</span>
+        <span class="chiffre">{{ formatMontant(rapport.total_creances) }}<small> FCFA</small></span>
+        <span class="sous-label">Encore à récupérer</span>
+      </div>
+    </div>
+
+    <!-- Top produits vendus -->
+    <div class="carte-ticket section-top-produits">
+      <h2>🏆 Produits les plus vendus</h2>
+
+      <div class="vide" *ngIf="!rapport.top_produits || rapport.top_produits.length === 0">
+        Aucune vente sur cette période.
+      </div>
+
+      <div class="ligne-produit" *ngFor="let p of rapport.top_produits; let i = index">
+        <span class="rang">{{ i + 1 }}</span>
+        <div class="details-produit">
+          <div class="nom-quantite">
+            <strong>{{ p.produit__nom }}</strong>
+            <span>{{ p.quantite_totale }} vendu(s)</span>
+          </div>
+          <div class="barre-fond">
+            <div class="barre-remplie" [style.width.%]="pourcentageBarre(p.chiffre_affaires)"></div>
+          </div>
+        </div>
+        <span class="montant-produit">{{ formatMontant(p.chiffre_affaires) }} F</span>
+      </div>
+    </div>
+  </div>
+</div>
